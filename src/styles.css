@@ -64,7 +64,14 @@ a { color: inherit; }
 .nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
 .nav a:hover { color: var(--ink); }
 .nav .nav-amazon { border-bottom: 1px solid var(--walnut); color: var(--ink); padding-bottom: 3px; }
+.header-search { align-items: center; background: var(--paper); border: 1px solid var(--line); display: flex; gap: 10px; margin-left: auto; margin-right: 28px; max-width: 330px; padding: 11px 13px; width: 100%; }
+.header-search svg { color: var(--muted); flex: 0 0 auto; }
+.header-search input { background: transparent; border: 0; color: var(--ink); font-size: 12px; outline: 0; width: 100%; }
+.header-search input::placeholder { color: #999b94; }
 .menu-btn { background: none; border: 0; display: none; font-size: 22px; }
+.category-nav { border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); display: flex; gap: 8px; margin: 0 auto; max-width: 1440px; overflow-x: auto; padding: 8px 5vw; }
+.category-nav .filter-btn { color: var(--muted); padding: 8px 13px; }
+.category-nav .filter-btn.active { background: var(--walnut-dark); border-color: var(--walnut-dark); color: #fff8ec; }
 
 .hero {
   align-items: center;
@@ -115,6 +122,7 @@ a { color: inherit; }
 .section-wrap { margin: 0 auto; max-width: 1440px; padding: 48px 5vw; }
 .section-intro { align-items: end; display: flex; justify-content: space-between; margin-bottom: 30px; }
 .section-intro h2 { font: 400 clamp(28px, 3vw, 44px)/1.1 'Libre Baskerville', Georgia, serif; letter-spacing: -.055em; margin: 12px 0 0; }
+.section-intro h1 { font: 400 clamp(30px, 4vw, 52px)/1.05 'Libre Baskerville', Georgia, serif; letter-spacing: -.06em; margin: 10px 0 0; }
 .section-intro p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; max-width: 275px; }
 
 .editorial-strip { background: var(--walnut-dark); color: #f6f0e4; }
@@ -131,6 +139,8 @@ a { color: inherit; }
 .catalogue { background: var(--paper); }
 .catalogue .section-wrap { padding-bottom: 70px; padding-top: 42px; }
 .catalogue-toolbar { align-items: center; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); display: flex; gap: 14px; justify-content: space-between; margin-bottom: 34px; padding: 13px 0; }
+.filter-label { color: var(--muted); font-size: 12px; }
+.catalogue-toolbar select { background: var(--paper); border: 1px solid var(--line); color: var(--ink); font-size: 12px; padding: 9px 12px; }
 .search-box { align-items: center; display: flex; gap: 10px; max-width: 370px; width: 100%; }
 .search-box svg { color: var(--muted); flex: 0 0 auto; }
 .search-box input { background: transparent; border: 0; color: var(--ink); font-size: 13px; outline: 0; width: 100%; }
@@ -163,6 +173,9 @@ a { color: inherit; }
 .price { font: 12px 'DM Mono', monospace; }
 .details-btn { background: none; border: 0; color: var(--walnut); font-size: 11px; font-weight: 700; padding: 0; }
 .details-btn::after { content: ' →'; }
+.card-amazon { background: var(--walnut-dark); color: #fff8ec; display: flex; font-size: 11px; font-weight: 700; justify-content: space-between; margin-top: 12px; padding: 11px 12px; text-decoration: none; }
+.card-amazon:hover { background: var(--walnut); }
+.card-amazon span { font-size: 15px; font-weight: 400; line-height: 10px; }
 .empty-state { color: var(--muted); grid-column: 1/-1; padding: 50px 0; text-align: center; }
 
 .discovery { background: var(--ivory); }
@@ -199,9 +212,11 @@ a { color: inherit; }
 }
 @media (max-width: 700px) {
   .announcement { font-size: 9px; }
-  .site-header { padding-top: 19px; }
+  .site-header { flex-wrap: wrap; gap: 14px; padding-top: 19px; }
   .nav { display: none; }
   .menu-btn { display: block; }
+  .header-search { flex: 1 0 100%; margin: 0; max-width: none; order: 3; }
+  .category-nav { padding-left: 5vw; padding-right: 5vw; }
   .hero { display: block; min-height: auto; padding-top: 38px; }
   .hero-copy h1 { font-size: clamp(41px, 12vw, 64px); }
   .hero-visual { margin-top: 28px; min-height: 235px; }
@@ -215,6 +230,7 @@ a { color: inherit; }
   .editorial-feature { padding-right: 0; }
   .editorial-stat { border-left: 0; border-top: 1px solid rgba(255,255,255,.18); justify-content: start; padding: 33px 0; }
   .catalogue-toolbar { align-items: stretch; display: block; }
+  .catalogue-toolbar select { margin-top: 12px; width: 100%; }
   .search-box { margin-bottom: 12px; max-width: none; }
   .filter-tabs { margin: 0 -5vw; padding: 0 5vw; }
   .product-layout { display: block; }
