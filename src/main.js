@@ -12,6 +12,7 @@ const products = [
 const categories = ['All products', 'Chess Sets', 'Chess Boards', 'Chess Clocks', 'Books & Learning', 'Travel Chess', 'Gifts for Chess Players'];
 let activeCategory = 'All products';
 let searchTerm = '';
+let sortOrder = 'featured';
 
 const app = document.querySelector('#app');
 
@@ -26,7 +27,8 @@ function productCard(product) {
       <div class="product-meta"><span>${product.category}</span><span>${product.audience}</span></div>
       <h3>${product.name}</h3>
       <p>${product.summary}</p>
-      <div class="card-footer"><span class="price">${product.price}</span><button class="details-btn" data-product="${product.id}">Details</button></div>
+      <div class="card-footer"><span class="price">${product.price}</span><button class="details-btn" data-product="${product.id}">Quick view</button></div>
+      <a class="card-amazon" href="https://www.amazon.com/" target="_blank" rel="sponsored noopener">View on Amazon <span>↗</span></a>
     </div>
   </article>`;
 }
@@ -38,6 +40,8 @@ function renderProducts() {
     const inSearch = !query || [product.name, product.category, product.audience, product.summary].join(' ').toLowerCase().includes(query);
     return inCategory && inSearch;
   });
+  if (sortOrder === 'price-low') filtered.sort((a, b) => Number(a.price.replace(/[^0-9.]/g, '')) - Number(b.price.replace(/[^0-9.]/g, '')));
+  if (sortOrder === 'price-high') filtered.sort((a, b) => Number(b.price.replace(/[^0-9.]/g, '')) - Number(a.price.replace(/[^0-9.]/g, '')));
   const grid = document.querySelector('#product-grid');
   if (!grid) return;
   grid.innerHTML = filtered.length ? filtered.map(productCard).join('') : '<div class="empty-state">No recommendations match that search. Try a broader move.</div>';
@@ -71,24 +75,22 @@ function openModal(id) {
 
 function render() {
   app.innerHTML = `<div class="site-shell" id="top">
-    <div class="announcement">Independent recommendations for your next move <span>·</span> Amazon affiliate disclosure below</div>
+    <div class="announcement">Curated chess gear · New picks added regularly</div>
     <header class="site-header">
       ${logo()}
-      <nav class="nav"><a href="#catalogue">Browse gear</a><a href="#guides">Buying guides</a><a class="nav-amazon" href="#disclosure">About our links</a></nav>
+      <label class="header-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="search-input" type="search" placeholder="Search chess products..." aria-label="Search products" /></label>
+      <nav class="nav"><a href="#catalogue">Shop all</a><a href="#catalogue">Best sellers</a></nav>
       <button class="menu-btn" aria-label="Open menu">☰</button>
     </header>
+    <nav class="category-nav" aria-label="Product categories">${categories.map((category) => `<button class="filter-btn ${category === activeCategory ? 'active' : ''}" data-category="${category}">${category}</button>`).join('')}</nav>
     <main>
-      <section class="hero">
-        <div class="hero-copy"><span class="eyebrow">Curated chess gear</span><h1>Find your <em>next move.</em></h1><p>Good sets, boards, clocks, books, and gifts — chosen for the way you play.</p><div class="hero-actions"><a class="primary-btn" href="#catalogue">Shop the collection</a></div></div>
-        <div class="hero-visual"><div class="hero-frame"><div class="board"></div></div><div class="visual-card"><span>♕</span><strong>Thoughtful picks</strong><small>Less noise. Better gear.</small></div></div>
-      </section>
-      <section class="catalogue" id="catalogue"><div class="section-wrap"><div class="section-intro"><div><span class="eyebrow">The collection</span><h2>Good gear, clearly chosen.</h2></div><p id="result-count">6 recommendations</p></div><div class="catalogue-toolbar"><label class="search-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="search-input" type="search" placeholder="Search the collection..." aria-label="Search products" /></label><div class="filter-tabs" role="tablist">${categories.map((category) => `<button class="filter-btn ${category === activeCategory ? 'active' : ''}" data-category="${category}">${category}</button>`).join('')}</div></div><div class="product-layout"><aside class="side-intro"><strong>Start with the way you play.</strong><p>From first board to tournament clock, each recommendation has a reason for being here.</p></aside><div class="product-grid" id="product-grid"></div></div></div></section>
-      <section class="discovery" id="guides"><div class="section-wrap"><div class="section-intro"><div><span class="eyebrow">Shop by intention</span><h2>Find the right fit.</h2></div></div><div class="discovery-grid"><article class="discovery-card"><span class="number">01 / BEGINNERS</span><h3>Build a first setup</h3><p>Boards, pieces, and essentials for starting well.</p></article><article class="discovery-card"><span class="number">02 / IMPROVING</span><h3>Study with purpose</h3><p>Books and clocks for focused sessions.</p></article><article class="discovery-card"><span class="number">03 / GIFTS</span><h3>Give a better gift</h3><p>Useful upgrades for a player you know.</p></article></div></div></section>
+      <section class="catalogue" id="catalogue"><div class="section-wrap"><div class="section-intro"><div><span class="eyebrow">Chess essentials</span><h1>Shop chess gear.</h1></div><p id="result-count">6 products</p></div><div class="catalogue-toolbar"><div class="filter-label">Filter by category</div><select id="sort-select" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="price-low">Price: Low to high</option><option value="price-high">Price: High to low</option></select></div><div class="product-layout"><aside class="side-intro"><strong>Made for the board.</strong><p>Sets, boards, clocks, books, and gifts.</p></aside><div class="product-grid" id="product-grid"></div></div></div></section>
     </main>
-    <footer class="footer" id="disclosure"><div class="footer-inner">${logo()}<p class="footer-note">Chess Curated participates in the Amazon Associates Program. We may earn a commission from qualifying purchases made through links on this site. Prices and availability are subject to change on Amazon.</p></div><div class="copyright">© 2026 Chess Curated · Curated with care in the USA</div></footer>
+    <footer class="footer"><div class="footer-inner">${logo()}<p class="footer-note">Chess products, clearly chosen.</p></div><div class="copyright">© 2026 Chess Curated</div></footer>
   </div>`;
   renderProducts();
   document.querySelector('#search-input').addEventListener('input', (event) => { searchTerm = event.target.value; renderProducts(); });
+  document.querySelector('#sort-select').addEventListener('change', (event) => { sortOrder = event.target.value; renderProducts(); });
   document.querySelectorAll('.filter-btn').forEach((button) => button.addEventListener('click', () => { activeCategory = button.dataset.category; document.querySelectorAll('.filter-btn').forEach((item) => item.classList.toggle('active', item === button)); renderProducts(); }));
 }
 
