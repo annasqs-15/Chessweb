@@ -6,7 +6,8 @@ const products = [
   { id: 3, name: 'Chronos Strategy Clock', category: 'Chess Clocks', art: 'clock', badge: 'Serious players', price: '$119.00', audience: 'Club & tournament', summary: 'A crisp digital clock for timed games, training sessions, and tournament days.', description: 'When the clock becomes part of the game, reliability matters. Chronos Strategy Clock keeps time controls visible and simple, with the satisfying, tactile feel serious club players expect from their equipment.', highlights: ['Multiple preset and custom time controls', 'Large contrast display for over-the-board play', 'Built for regular club and tournament use'] },
   { id: 4, name: 'My 60 Memorable Games', category: 'Books & Learning', art: 'book', badge: 'Classic read', price: '$24.95', audience: 'Improving players', summary: 'An annotated masterclass that rewards a slow read and a real board.', description: 'Fischer’s celebrated collection is still a remarkable companion for players who want to understand the ideas behind great games. Keep it next to your board for a study session that feels both historic and personal.', highlights: ['Accessible annotations for intermediate readers', 'A landmark collection of instructive games', 'Ideal for a weekend study ritual'] },
   { id: 5, name: 'Pocket Knight Travel Set', category: 'Travel Chess', art: 'travel', badge: 'Best value', price: '$19.99', audience: 'On the go', summary: 'A magnetic travel companion for airport lounges, road trips, and small tables.', description: 'The Pocket Knight keeps a game within reach without asking for much room. Its magnetic pieces and compact case make it an easy pack for commutes, holidays, or a quiet game at the café.', highlights: ['Magnetic pieces stay in place while traveling', 'Fits easily into a day bag or carry-on', 'A low-commitment way to play more often'] },
-  { id: 6, name: 'Walnut Heirloom Set', category: 'Gifts for Chess Players', art: 'gift', badge: 'Premium choice', price: '$249.00', audience: 'Gift-worthy', summary: 'An heirloom-leaning centerpiece for the player who already has the basics.', description: 'With deep walnut tones and a considered silhouette, this is the set to bring out when the game is part of the gathering. A premium gift for a new home, a milestone, or the player who has earned an upgrade.', highlights: ['Hand-finished walnut presentation board', 'Weighted pieces with felted bases', 'Designed to live on display between games'] }
+  { id: 6, name: 'Walnut Heirloom Set', category: 'Gifts for Chess Players', art: 'gift', badge: 'Premium choice', price: '$249.00', audience: 'Gift-worthy', summary: 'An heirloom-leaning centerpiece for the player who already has the basics.', description: 'With deep walnut tones and a considered silhouette, this is the set to bring out when the game is part of the gathering. A premium gift for a new home, a milestone, or the player who has earned an upgrade.', highlights: ['Hand-finished walnut presentation board', 'Weighted pieces with felted bases', 'Designed to live on display between games'] },
+  { id: 7, name: 'How to Win at Chess', category: 'Books & Learning', art: 'book', image: '/Chessweb/product-images/how-to-win-at-chess.jpg', badge: 'Best for beginners', price: '$20.10', audience: '0–1300 Elo', summary: 'Levy Rozman’s practical guide to openings, tactics, strategy, and endings.', description: 'Written by International Master Levy Rozman, this approachable hardcover guide helps new and improving players build strong fundamentals. It covers the four key areas of chess with more than 500 instructional illustrations and chapter-specific bonus content.', highlights: ['Hardcover, 272 pages', 'Covers players from beginner to intermediate level', 'Published by Ten Speed Press in 2023'], amazonUrl: 'https://www.amazon.com/How-Win-Chess-Ultimate-Beginners/dp/1984862073?crid=MCW1I37PKJC4&dib=eyJ2IjoiMSJ9.bbFP9ZZCWguQy7DW9IhhGwXVMFfKE05vmJXxNeJNBEbgLt8SorBQyPoKXywIAAb16pn_TyI4xoPOPnEOrRZ4w6jWUcH7Bs4lv6lsa-ZOcV46u2MX8PvWTH-HUR8MeLLXM8ISf2PHRjT4jaQKoPS7kGr0bFGoLYhFrqF5knrW54K4mZODIk4sw-H7blHX0G5fheGV3dqif7Lghje0egneyPXqFd027diRDK3Pc_tidsA204JsHzntBu-eug28u5Eo_pbPvjBokLCRm7oNWYGkNGFVPb_fRg6-ZYLROHgBrU4.M5dOTgz0YvY0618PEIUbanDoR12LG1WerKUcZ4wB6RE&dib_tag=se&keywords=chess&qid=1796730468&sprefix=%2Caps%2C955&sr=8-12-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&psc=1&linkCode=ll2&tag=aqhou20-20&linkId=29a22151b69538a7e2fd0959ee0c28ac&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl' }
 ];
 
 const categories = ['All products', 'Chess Sets', 'Chess Boards', 'Chess Clocks', 'Books & Learning', 'Travel Chess', 'Gifts for Chess Players'];
@@ -22,13 +23,13 @@ function logo() {
 
 function productCard(product) {
   return `<article class="product-card">
-    <div class="product-art ${product.art}"><span class="product-badge">${product.badge}</span></div>
+    <div class="product-art ${product.art}">${product.image ? `<img class="product-image" src="${product.image}" alt="${product.name} book cover" />` : ''}<span class="product-badge">${product.badge}</span></div>
     <div class="product-card-body">
       <div class="product-meta"><span>${product.category}</span><span>${product.audience}</span></div>
       <h3>${product.name}</h3>
       <p>${product.summary}</p>
       <div class="card-footer"><span class="price">${product.price}</span><button class="details-btn" data-product="${product.id}">Quick view</button></div>
-      <a class="card-amazon" href="https://www.amazon.com/" target="_blank" rel="sponsored noopener">View on Amazon <span>↗</span></a>
+      <a class="card-amazon" href="${product.amazonUrl || 'https://www.amazon.com/'}" target="_blank" rel="sponsored noopener">View on Amazon <span>↗</span></a>
     </div>
   </article>`;
 }
@@ -57,13 +58,13 @@ function openModal(id) {
   modal.className = 'modal-backdrop';
   modal.innerHTML = `<section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <button class="modal-close" aria-label="Close details">×</button>
-    <div class="modal-art ${product.art}"></div>
+    <div class="modal-art ${product.art}">${product.image ? `<img class="product-image" src="${product.image}" alt="${product.name} book cover" />` : ''}</div>
     <div class="modal-content">
       <span class="eyebrow">${product.badge} · ${product.category}</span>
       <h2 id="modal-title">${product.name}</h2>
       <p>${product.description}</p>
       <ul class="modal-highlights">${product.highlights.map((highlight) => `<li>${highlight}</li>`).join('')}</ul>
-      <a class="primary-btn" href="https://www.amazon.com/" target="_blank" rel="sponsored noopener">View on Amazon</a>
+      <a class="primary-btn" href="${product.amazonUrl || 'https://www.amazon.com/'}" target="_blank" rel="sponsored noopener">View on Amazon</a>
       <p class="hero-note">Price and availability may change on Amazon.</p>
     </div>
   </section>`;
