@@ -8,7 +8,7 @@ const products = [
   { id: 4, name: 'My 60 Memorable Games', category: 'Books & Learning', art: 'book', badge: 'Classic read', price: '$24.95', audience: 'Improving players', summary: 'An annotated masterclass for players who want to understand great games.', description: 'A landmark collection that rewards a slow read beside a real board.', highlights: ['Accessible annotations', 'Instructive master games', 'A lasting study companion'] },
   { id: 5, name: 'Pocket Knight Travel Set', category: 'Travel Chess', art: 'travel', badge: 'Best value', price: '$19.99', audience: 'On the go', summary: 'A magnetic travel companion for small tables and long journeys.', description: 'A compact case and magnetic pieces make it easy to keep a game close wherever you go.', highlights: ['Magnetic pieces', 'Carry-on friendly', 'Made for small spaces'] },
   { id: 6, name: 'Walnut Heirloom Set', category: 'Gifts for Chess Players', art: 'gift', badge: 'Premium choice', price: '$249.00', audience: 'Gift-worthy', summary: 'A display-worthy centerpiece for the player who has the basics.', description: 'Deep walnut tones and a considered silhouette turn a game set into a lasting object.', highlights: ['Hand-finished walnut board', 'Weighted felted pieces', 'Designed to stay on display'] },
-  { id: 7, name: 'How to Win at Chess', category: 'Books & Learning', art: 'book', image: '/Chessweb/product-images/how-to-win-at-chess.jpg', badge: 'Best for beginners', price: '$20.10', audience: '0–1300 Elo', summary: 'Levy Rozman’s practical guide to openings, tactics, strategy, and endings.', description: 'Written by International Master Levy Rozman, this approachable hardcover guide builds strong fundamentals with more than 500 instructional illustrations.', highlights: ['Hardcover, 272 pages', 'Beginner to intermediate level', 'Published by Ten Speed Press in 2023'], amazonUrl: 'https://www.amazon.com/How-Win-Chess-Ultimate-Beginners/dp/1984862073?crid=MCW1I37PKJC4&dib=eyJ2IjoiMSJ9.bbFP9ZZCWguQy7DW9IhhGwXVMFfKE05vmJXxNeJNBEbgLt8SorBQyPoKXywIAAb16pn_TyI4xoPOPnEOrRZ4w6jWUcH7Bs4lv6lsa-ZOcV46u2MX8PvWTH-HUR8MeLLXM8ISf2PHRjT4jaQKoPS7kGr0bFGoLYhFrqF5knrW54K4mZODIk4sw-H7blHX0G5fheGV3dqif7Lghje0egneyPXqFd027diRDK3Pc_tidsA204JsHzntBu-eug28u5Eo_pbPvjBokLCRm7oNWYGkNGFVPb_fRg6-ZYLROHgBrU4.M5dOTgz0YvY0618PEIUbanDoR12LG1WerKUcZ4wB6RE&dib_tag=se&keywords=chess&qid=1796730468&sprefix=%2Caps%2C955&sr=8-12-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&psc=1&linkCode=ll2&tag=aqhou20-20&linkId=29a22151b69538a7e2fd0959ee0c28ac&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl' }
+  { id: 7, name: 'How to Win at Chess', category: 'Books & Learning', art: 'book', image: '/Chessweb/product-images/how-to-win-at-chess-cover.jpg', gallery: ['/Chessweb/product-images/how-to-win-at-chess-cover.jpg', '/Chessweb/product-images/how-to-win-at-chess-interior.jpg', '/Chessweb/product-images/how-to-win-at-chess.jpg'], badge: 'Best for beginners', price: '$20.10', audience: '0–1300 Elo', summary: 'Levy Rozman’s practical guide to openings, tactics, strategy, and endings.', description: 'Written by International Master Levy Rozman, this approachable hardcover guide builds strong fundamentals with more than 500 instructional illustrations.', highlights: ['Hardcover, 272 pages', 'Beginner to intermediate level', 'Published by Ten Speed Press in 2023'], amazonUrl: 'https://www.amazon.com/How-Win-Chess-Ultimate-Beginners/dp/1984862073?crid=MCW1I37PKJC4&dib=eyJ2IjoiMSJ9.bbFP9ZZCWguQy7DW9IhhGwXVMFfKE05vmJXxNeJNBEbgLt8SorBQyPoKXywIAAb16pn_TyI4xoPOPnEOrRZ4w6jWUcH7Bs4lv6lsa-ZOcV46u2MX8PvWTH-HUR8MeLLXM8ISf2PHRjT4jaQKoPS7kGr0bFGoLYhFrqF5knrW54K4mZODIk4sw-H7blHX0G5fheGV3dqif7Lghje0egneyPXqFd027diRDK3Pc_tidsA204JsHzntBu-eug28u5Eo_pbPvjBokLCRm7oNWYGkNGFVPb_fRg6-ZYLROHgBrU4.M5dOTgz0YvY0618PEIUbanDoR12LG1WerKUcZ4wB6RE&dib_tag=se&keywords=chess&qid=1796730468&sprefix=%2Caps%2C955&sr=8-12-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&psc=1&linkCode=ll2&tag=aqhou20-20&linkId=29a22151b69538a7e2fd0959ee0c28ac&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl' }
 ];
 
 const categories = ['All products', 'Chess Sets', 'Chess Boards', 'Chess Clocks', 'Books & Learning', 'Travel Chess', 'Gifts for Chess Players'];
@@ -25,6 +25,12 @@ function logo() {
 
 function productVisual(product, modal = false) {
   return `<div class="product-visual ${product.art} ${modal ? 'modal-visual' : ''}">${product.image ? `<img class="cover-image" src="${product.image}" alt="${product.name} cover" />` : ''}<span class="visual-mark" aria-hidden="true"></span><span class="badge">${product.badge}</span></div>`;
+}
+
+function galleryThumbs(product) {
+  const images = product.gallery || (product.image ? [product.image] : []);
+  if (images.length < 2) return '';
+  return `<div class="modal-gallery" aria-label="Product images">${images.map((image, index) => `<button class="gallery-thumb ${index === 0 ? 'active' : ''}" data-src="${image}" aria-label="View product image ${index + 1}"><img src="${image}" alt="${product.name} image ${index + 1}" /></button>`).join('')}</div>`;
 }
 
 function card(product) {
@@ -49,6 +55,10 @@ function renderProducts() {
   if (!grid) return;
   grid.innerHTML = result.length ? result.map(card).join('') : '<div class="empty-state">No products found. Try another search.</div>';
   grid.querySelectorAll('.quick-view').forEach((button) => button.addEventListener('click', () => openModal(Number(button.dataset.product))));
+  grid.querySelectorAll('.product-card').forEach((productCardElement) => productCardElement.addEventListener('click', (event) => {
+    if (event.target.closest('a, button')) return;
+    openModal(Number(productCardElement.querySelector('.quick-view').dataset.product));
+  }));
   const count = document.querySelector('#result-count');
   if (count) count.textContent = `${result.length} ${result.length === 1 ? 'item' : 'items'}`;
 }
@@ -58,10 +68,15 @@ function openModal(id) {
   if (!product) return;
   const overlay = document.createElement('div');
   overlay.className = 'modal-backdrop';
-  overlay.innerHTML = `<section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" aria-label="Close">×</button>${productVisual(product, true)}<div class="modal-copy"><span class="modal-kicker">${product.category} / ${product.badge}</span><h2 id="modal-title">${product.name}</h2><p>${product.description}</p><ul>${product.highlights.map((item) => `<li>${item}</li>`).join('')}</ul><a class="modal-buy" href="${amazonUrl(product)}" target="_blank" rel="sponsored noopener">View on Amazon <span>↗</span></a></div></section>`;
+  overlay.innerHTML = `<section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" aria-label="Close">×</button><div class="modal-media">${productVisual(product, true)}${galleryThumbs(product)}</div><div class="modal-copy"><span class="modal-kicker">${product.category} / ${product.badge}</span><h2 id="modal-title">${product.name}</h2><p>${product.description}</p><ul>${product.highlights.map((item) => `<li>${item}</li>`).join('')}</ul><a class="modal-buy" href="${amazonUrl(product)}" target="_blank" rel="sponsored noopener">View on Amazon <span>↗</span></a></div></section>`;
   const close = () => overlay.remove();
   overlay.addEventListener('click', (event) => { if (event.target === overlay) close(); });
   overlay.querySelector('.modal-close').addEventListener('click', close);
+  const modalImage = overlay.querySelector('.modal-visual .cover-image');
+  overlay.querySelectorAll('.gallery-thumb').forEach((thumb) => thumb.addEventListener('click', () => {
+    if (modalImage) modalImage.src = thumb.dataset.src;
+    overlay.querySelectorAll('.gallery-thumb').forEach((item) => item.classList.toggle('active', item === thumb));
+  }));
   document.body.appendChild(overlay);
 }
 
