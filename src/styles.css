@@ -50,7 +50,7 @@ a { color:inherit; }
 .product-visual.travel::before { content:'♟'; font-size:142px; }
 .product-visual.gift::before { content:'♛'; }
 .product-visual:has(.cover-image)::before { display:none; }
-.cover-image { display:block; height:100%; object-fit:contain; padding:16px; position:relative; width:100%; z-index:1; }
+.cover-image { display:block; height:100%; object-fit:contain; padding:0; position:relative; width:100%; z-index:1; }
 .badge { background:var(--red); color:#fff8ed; font:9px 'DM Mono',monospace; left:12px; letter-spacing:.05em; padding:7px 8px; position:absolute; text-transform:uppercase; top:12px; z-index:2; }
 .card-copy { padding:15px 15px 14px; }
 .card-topline { color:var(--muted); display:flex; font:9px 'DM Mono',monospace; justify-content:space-between; letter-spacing:.04em; text-transform:uppercase; }
@@ -97,9 +97,11 @@ a { color:inherit; }
   .catalogue-head h1 { font-size:43px; }
   .catalogue-meta { justify-content:space-between; margin-top:22px; }
   .product-grid { gap:12px 9px; grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .product-visual { height:205px; }
-  .product-visual::before { font-size:76px; }
-  .product-visual.board-art::before { font-size:125px; }
+  .product-visual { aspect-ratio:1 / 1; height:auto; }
+  .product-visual::before { font-size:118px; transform:scale(1.12); }
+  .product-visual.board-art::before { font-size:170px; }
+  .product-visual.clock::before { font-size:145px; }
+  .product-visual.book::before,.product-visual.travel::before { font-size:145px; }
   .card-copy { padding:11px 9px 10px; }
   .card-topline { font-size:7px; }
   .card-copy h2 { font-size:14px; margin:11px 0 6px; }
